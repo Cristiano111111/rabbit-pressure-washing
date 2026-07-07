@@ -91,7 +91,6 @@ function initContactForm() {
       });
 
       const data = await response.json();
-      console.log('API response:', response.status, JSON.stringify(data));
 
       if (!response.ok) {
         throw new Error(data.error || 'Failed to send');
