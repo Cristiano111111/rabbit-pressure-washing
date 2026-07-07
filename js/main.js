@@ -74,13 +74,37 @@ function initContactForm() {
     btn.textContent = 'Sending...';
     btn.disabled = true;
 
-    // Simulate submission (replace with actual endpoint)
-    await new Promise(resolve => setTimeout(resolve, 1200));
+    // Send to API
+    try {
+      const formData = {
+        name: form.querySelector('#name').value,
+        email: form.querySelector('#email').value,
+        phone: form.querySelector('#phone').value,
+        service: form.querySelector('#service').value,
+        message: form.querySelector('#message').value,
+      };
 
-    showToast('Message sent! We will get back to you shortly.');
-    form.reset();
-    btn.textContent = originalText;
-    btn.disabled = false;
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to send');
+      }
+
+      showToast('Message sent! We will get back to you shortly.');
+      form.reset();
+    } catch (err) {
+      showToast('Something went wrong. Please call (301) 799-7475 or email jayrx16@gmail.com directly.');
+      console.error('Form error:', err);
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
   });
 }
 
