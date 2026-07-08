@@ -3,10 +3,57 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initScrollReveal();
+  initBeforeAfter();
   initContactForm();
   initMap();
   highlightCurrentPage();
 });
+
+/* Before / After hero slider */
+function initBeforeAfter() {
+  document.querySelectorAll('[data-ba]').forEach(slider => {
+    const afterWrap = slider.querySelector('.ba-after-wrap');
+    const handle = slider.querySelector('.ba-handle');
+    const range = slider.querySelector('.ba-range');
+    if (!afterWrap || !handle || !range) return;
+
+    const setPosition = (pct) => {
+      const p = Math.max(0, Math.min(100, pct));
+      afterWrap.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      handle.style.left = `${p}%`;
+    };
+
+    // Range input handles clicks, drags, and keyboard automatically
+    range.addEventListener('input', () => setPosition(parseFloat(range.value)));
+
+    // Pointer drag for a natural "grab the divider" feel
+    let dragging = false;
+    const updateFromPointer = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      range.value = Math.max(0, Math.min(100, pct));
+      setPosition(pct);
+    };
+
+    slider.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      slider.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX);
+    });
+    slider.addEventListener('pointermove', (e) => {
+      if (dragging) updateFromPointer(e.clientX);
+    });
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { slider.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+
+    setPosition(parseFloat(range.value));
+  });
+}
 
 /* Mobile navigation toggle */
 function initNav() {

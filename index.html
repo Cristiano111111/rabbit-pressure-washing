@@ -52,8 +52,20 @@
       <a href="contact.html" class="btn btn-primary">Get a free quote</a>
       <a href="services.html" class="btn btn-outline">See our work</a>
     </div>
-    <div class="hero-image">
-      <img src="images/before-after-1.jpg" alt="Clean driveway after pressure washing" width="632" height="316">
+    <div class="ba-slider" data-ba aria-label="Before and after pressure washing comparison. Drag to compare.">
+      <img class="ba-img ba-before" src="images/hero-before.jpg" alt="Dirty concrete driveway before pressure washing" width="1200" height="900" draggable="false">
+      <div class="ba-after-wrap">
+        <img class="ba-img ba-after" src="images/hero-after.jpg" alt="Clean concrete driveway after pressure washing" width="1200" height="900" draggable="false">
+      </div>
+      <span class="ba-label ba-label-before">Before</span>
+      <span class="ba-label ba-label-after">After</span>
+      <div class="ba-handle">
+        <span class="ba-line"></span>
+        <span class="ba-grip"><i class="ph ph-caret-left"></i><i class="ph ph-caret-right"></i></span>
+        <span class="ba-line"></span>
+      </div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" step="0.1"
+             aria-label="Reveal amount, before to after">
     </div>
   </section>
 
